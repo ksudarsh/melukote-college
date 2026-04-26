@@ -1,0 +1,1009 @@
+<style>
+    .entry-header {
+      display: none !important;
+    }
+    .melkote-page {
+      --bg: #f6f0e2;
+      --surface: #fffaf0;
+      --surface-strong: #fff3d8;
+      --ink: #34251a;
+      --muted: #715d4d;
+      --line: rgba(86, 51, 22, 0.14);
+      --saffron: #c5761f;
+      --saffron-deep: #99491a;
+      --maroon: #7a1f46;
+      --forest: #4c5d43;
+      --gold: #e1b85e;
+      --shadow: 0 18px 40px rgba(63, 35, 18, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --content-width: 1600px;
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 8px 0 72px;
+      font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: transparent;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .melkote-page::before,
+    .melkote-page::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(12px);
+      opacity: 0.6;
+    }
+
+    .melkote-page::before {
+      width: 220px;
+      height: 220px;
+      top: 140px;
+      right: 8px;
+      background: radial-gradient(circle, rgba(225, 184, 94, 0.22) 0%, rgba(225, 184, 94, 0) 72%);
+    }
+
+    .melkote-page::after {
+      width: 260px;
+      height: 260px;
+      top: 720px;
+      left: 6px;
+      background: radial-gradient(circle, rgba(122, 31, 70, 0.11) 0%, rgba(122, 31, 70, 0) 74%);
+    }
+
+    .melkote-page,
+    .melkote-page *,
+    .melkote-page *::before,
+    .melkote-page *::after {
+      box-sizing: border-box;
+    }
+
+    .melkote-page {
+      scroll-behavior: smooth;
+    }
+
+    .melkote-page p,
+    .melkote-page ul,
+    .melkote-page ol,
+    .melkote-page figure,
+    .melkote-page h1,
+    .melkote-page h2,
+    .melkote-page h3 {
+      margin: 0;
+    }
+
+    .melkote-page img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 0;
+    }
+
+    .melkote-page a {
+      color: inherit;
+    }
+
+    .hero-shell {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(122, 31, 70, 0.97), rgba(173, 45, 111, 0.94) 52%, rgba(194, 117, 31, 0.9)),
+        #8a2953;
+      color: #fff7e8;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 220, 176, 0.18);
+    }
+
+    .hero-shell::before,
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .hero-shell::before {
+      width: 340px;
+      height: 340px;
+      top: -120px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(255, 225, 156, 0.78) 0%, transparent 72%);
+    }
+
+    .hero-shell::after {
+      width: 280px;
+      height: 280px;
+      bottom: -120px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(255, 202, 118, 0.54) 0%, transparent 74%);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 26px;
+      padding: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 244, 220, 0.12);
+      border: 1px solid rgba(255, 230, 184, 0.24);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 0 0 12px;
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-size: clamp(2rem, 4vw, 3.9rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 22px;
+      max-width: 58ch;
+      color: rgba(255, 245, 229, 0.92);
+      font-size: 1.03rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-meta li {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 247, 231, 0.12);
+      border: 1px solid rgba(255, 230, 184, 0.25);
+      font-size: 0.93rem;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+    }
+
+    .hero-image {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 228, 190, 0.28);
+      box-shadow: 0 24px 38px rgba(36, 9, 0, 0.22);
+      background: rgba(255, 247, 231, 0.06);
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      max-width: calc(100% - 36px);
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(48, 18, 8, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff8ec;
+      font-size: 0.92rem;
+    }
+
+    .section-card {
+      position: relative;
+      z-index: 1;
+      margin-top: 28px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 250, 240, 0.98), rgba(255, 248, 234, 0.98));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, rgba(122, 31, 70, 0.95), rgba(225, 184, 94, 0.92), rgba(194, 117, 31, 0.92));
+      opacity: 0.9;
+    }
+
+    .section-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      top: -120px;
+      right: -90px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(226, 182, 80, 0.12) 0%, rgba(226, 182, 80, 0) 72%);
+      pointer-events: none;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--saffron-deep);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-size: clamp(1.55rem, 2.1vw, 2.25rem);
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 38ch;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(290px, 0.92fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .rich-text > :first-child {
+      margin-top: 0;
+    }
+
+    .rich-text > :last-child {
+      margin-bottom: 0;
+    }
+
+    .rich-text p {
+      margin: 0 0 14px;
+    }
+
+    .highlight-box,
+    .placeholder-panel,
+    .quote-panel {
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .highlight-box {
+      background: linear-gradient(180deg, rgba(255, 246, 226, 0.96), rgba(255, 251, 241, 0.98));
+    }
+
+    .quote-panel {
+      background: linear-gradient(180deg, rgba(255, 242, 224, 0.97), rgba(255, 249, 238, 0.98));
+    }
+
+    .quote-panel p {
+      margin: 0;
+      font-style: italic;
+      color: #5e4331;
+    }
+
+    .tag-row,
+    .fact-list,
+    .pillars,
+    .mini-grid,
+    .support-grid,
+    .image-grid,
+    .gallery-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .tag-row {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin-top: 18px;
+    }
+
+    .tag-card,
+    .mini-card,
+    .support-card,
+    .stat-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 246, 0.96);
+    }
+
+    .tag-card strong,
+    .mini-card strong,
+    .support-card strong,
+    .stat-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--maroon);
+      font-size: 1rem;
+    }
+
+    .tag-card span,
+    .mini-card span,
+    .support-card span,
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .fact-list {
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      margin-top: 18px;
+    }
+
+    .fact-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 248, 230, 0.75);
+      border: 1px solid rgba(133, 86, 34, 0.14);
+    }
+
+    .fact-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--saffron-deep);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fact-value {
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .pillars {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 18px;
+    }
+
+    .mini-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 18px;
+    }
+
+    .support-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 18px;
+    }
+
+    .section-media {
+      margin-top: 20px;
+    }
+
+    .image-grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .image-card {
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 14px 26px rgba(76, 44, 21, 0.08);
+    }
+
+    .image-card img {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .image-card figcaption {
+      padding: 14px 16px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .gallery-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(177, 95, 22, 0.08);
+      color: var(--saffron-deep);
+      font-size: 0.83rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .placeholder-panel {
+      background: linear-gradient(180deg, rgba(255, 234, 208, 0.94), rgba(255, 248, 236, 0.98));
+      border-style: dashed;
+      border-width: 2px;
+    }
+
+    .placeholder-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--ink);
+    }
+
+    .placeholder-list li + li {
+      margin-top: 8px;
+    }
+
+    .cta-band {
+      position: relative;
+      padding: 24px;
+      border-radius: 26px;
+      background:
+        linear-gradient(135deg, rgba(88, 39, 54, 0.97), rgba(122, 31, 70, 0.96) 45%, rgba(194, 117, 31, 0.88)),
+        #6f2948;
+      color: #fff7ec;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cta-band::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -90px;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 232, 185, 0.18) 0%, rgba(255, 232, 185, 0) 74%);
+      pointer-events: none;
+    }
+
+    .cta-band p {
+      margin: 0 0 14px;
+      max-width: 62ch;
+      color: rgba(255, 247, 235, 0.92);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .cta-chip {
+      padding: 11px 15px;
+      border-radius: 999px;
+      background: rgba(255, 246, 223, 0.12);
+      border: 1px solid rgba(255, 228, 180, 0.25);
+      color: #fff8f0;
+      font-size: 0.93rem;
+    }
+
+    .source-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 250, 239, 0.94);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .source-box code,
+    .placeholder-code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(110, 30, 35, 0.08);
+      color: var(--maroon);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .image-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .span-7,
+      .span-5,
+      .span-4,
+      .span-6,
+      .span-8 {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .melkote-page {
+        width: 100%;
+        padding-top: 6px;
+      }
+
+      .hero-grid,
+      .section-card,
+      .cta-band {
+        padding: 20px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .image-grid,
+      .gallery-grid,
+      .tag-row,
+      .fact-list,
+      .pillars,
+      .mini-grid,
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <main class="melkote-page">
+    <!-- SECTION: Hero / Title Block -->
+    <section class="hero-shell">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">BSPSMS Educational Support Initiative</div>
+          <h1 class="hero-title">Sri Lakshmi Hayagreeva Pre-University Arts College, Melkote</h1>
+          <p class="hero-subtitle">
+            A rural educational institution in the sacred town of Melkote, supported through the service-oriented vision of
+            <strong>Brahmatantra Swatantra Parakala Swami Mutt Seva Trust (BSPSMS)</strong>. This page presents the college, its visible impact,
+            and the continuing need for dignified support to students from nearby villages.
+          </p>
+          <ul class="hero-meta">
+            <li>Melkote, Mandya District, Karnataka</li>
+            <li>PU College Context</li>
+            <li>English-led copy with Kannada references</li>
+            <li>Placeholders intentionally visible</li>
+          </ul>
+          <div class="tag-row">
+            <div class="tag-card">
+              <strong>Visible In This Record</strong>
+              <span>Campus, classrooms, results, student support, computer access, and community engagement.</span>
+            </div>
+            <div class="tag-card">
+              <strong>Verified Support</strong>
+              <span>BSPSMS-backed mid-day meals and uniforms / annual operating support for the 2024-25 period.</span>
+            </div>
+            <div class="tag-card">
+              <strong>Working Identity</strong>
+              <span>Sri Lakshmi Hayagreeva Pre-University Arts College, Melkote.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <figure class="hero-image">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-campus-front.jpg" alt="Front view of Sri Lakshmi Hayagreeva Pre-University College campus at Melkote">
+          </figure>
+          <div class="hero-caption">
+            A first look at the institution: a rural campus serving students in and around Melkote.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Institution Overview -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Institution Overview</p>
+          <h2 class="section-title">A college rooted in Melkote, serving aspiration beyond the town</h2>
+        </div>
+        <p class="section-note">
+          This overview deliberately separates what is publicly supported, what is visible in the photographs, and what still needs confirmation.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="rich-text">
+          <p>
+            Sri Lakshmi Hayagreeva Pre-University Arts College in Melkote appears to serve students who seek continued education after school in a culturally significant but rural setting. The visual record points to a living campus environment with classroom teaching, student gatherings, academic recognition, and access to digital facilities.
+          </p>
+          <p>
+            The institution sits in a place of deep spiritual memory for devotees of Parakala Matha and the broader Srivaishnava community. That setting matters: educational support here is not only about instruction, but about preserving opportunity in a pilgrimage town that draws families and students from surrounding villages.
+          </p>
+          <p>
+            <strong>Tentative:</strong> the college may trace its establishment to <strong>1984</strong>, and Trust-linked management may date from <strong>June 2005</strong>. These details remain visible here only as provisional markers until confirmed by the principal or institutional records.
+          </p>
+        </div>
+
+        <div class="highlight-box">
+          <span class="badge">Working Fact Panel</span>
+          <div class="fact-list">
+            <div class="fact-item">
+              <span class="fact-label">Institution</span>
+              <div class="fact-value">Sri Lakshmi Hayagreeva Pre-University Arts College, Melkote</div>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Location</span>
+              <div class="fact-value">Melkote, Mandya District, Karnataka</div>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Status</span>
+              <div class="fact-value">PU college context assumed for this draft</div>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Tentative</span>
+              <div class="fact-value">Established in 1984 [to be confirmed]</div>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Tentative</span>
+              <div class="fact-value">Trust-linked management since June 2005 [to be confirmed]</div>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Pending</span>
+              <div class="fact-value">[To be confirmed: principal / key persons / student strength]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-media">
+        <div class="image-grid">
+          <figure class="image-card span-5">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-signboard.jpg" alt="College signboard naming Sri Lakshmi Hayagreeva Pre-University College at Melkote">
+            <figcaption>The signboard helps anchor the working institutional identity used throughout this draft.</figcaption>
+          </figure>
+          <figure class="image-card span-7">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-classroom.jpg" alt="Students seated in a classroom at the Melkote college">
+            <figcaption>Classroom instruction remains central to the institution's daily life and visible educational mission.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Achievements And Student Outcomes -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Achievements And Outcomes</p>
+          <h2 class="section-title">Visible academic effort and student recognition</h2>
+        </div>
+        <p class="section-note">
+          This section stays close to what is visible in the available poster and avoids unsupported claims about long-term performance trends.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="rich-text">
+          <p>
+            The available results poster shows that student achievement is publicly celebrated and given pride of place. That matters for a rural pre-university institution: visible recognition can encourage both current students and the wider community, especially where higher education access is hard won.
+          </p>
+          <p>
+            The academic story on this page should therefore be framed not as exaggerated marketing, but as a record of aspiration, effort, and outcomes that deserve encouragement. As additional institutional data becomes available, this block can be expanded with confirmed details on pass percentage, subject strengths, and year-wise performance.
+          </p>
+          <div class="quote-panel">
+            <p>
+              Suggested editorial framing: academic achievement is not presented here as an isolated statistic, but as the fruit of sustained support, local commitment, and the persistence of students from surrounding villages.
+            </p>
+          </div>
+        </div>
+
+        <div class="placeholder-panel">
+          <span class="badge">Update Later</span>
+          <ul class="placeholder-list">
+            <li>[To be confirmed: exact board / examination name]</li>
+            <li>[To be confirmed: overall pass percentage for the highlighted year]</li>
+            <li>[To be confirmed: number of distinction / first-class students]</li>
+            <li>[To be confirmed: key academic milestones to highlight]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-media">
+        <div class="image-grid">
+          <figure class="image-card span-12">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-results-2025-26.jpg" alt="Student achievement poster highlighting academic results at the college">
+            <figcaption>
+              A celebratory results display in Kannada, used here as evidence of student outcomes and institutional pride.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: BSPSMS Support Highlights -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">BSPSMS Support Highlights</p>
+          <h2 class="section-title">Support that strengthens continuity, dignity, and access</h2>
+        </div>
+        <p class="section-note">
+          The statements in this section are grounded in Parakalamatham's public BSPSMS activity notes.
+        </p>
+      </div>
+
+      <div class="support-grid">
+        <div class="support-card">
+          <strong>Mid-Day Meals During 2024-25</strong>
+          <span>
+            Public BSPSMS materials state that support was provided for mid-day meals for poor students attending the college from nearby villages.
+          </span>
+        </div>
+        <div class="support-card">
+          <strong>Uniforms And Annual Operating Support</strong>
+          <span>
+            Public BSPSMS materials also note support for uniforms and miscellaneous annual operating costs during the 2024-25 year.
+          </span>
+        </div>
+        <div class="support-card">
+          <strong>Educational Service In Context</strong>
+          <span>
+            Support to this college aligns with the Trust's wider mission of sustaining educational and public-service activities connected to Parakala Matha.
+          </span>
+        </div>
+      </div>
+
+      <div class="source-box">
+        Source-backed references used in this draft include
+        <code>https://www.parakalamatham.org/bspsms/bspsms-activities-new/</code>
+        and
+        <code>https://www.parakalamatham.org/plm-usa/mission/</code>.
+      </div>
+    </section>
+
+    <!-- SECTION: Student Welfare And Educational Support -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Student Welfare</p>
+          <h2 class="section-title">Educational support reaches students in practical, visible ways</h2>
+        </div>
+        <p class="section-note">
+          The available photographs clearly show distribution of educational materials and student-facing support within the classroom environment.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="rich-text">
+          <p>
+            The photographs in this folder show students receiving support materials in person. This is one of the most immediate and persuasive forms of impact: support does not remain abstract, but takes shape as bags, notebooks, uniforms, and classroom readiness.
+          </p>
+          <p>
+            In a rural educational setting, such support can mean more than convenience. It can reduce friction for families, improve student confidence, and help sustain attendance through the academic year.
+          </p>
+          <p>
+            This section is intentionally framed around dignity and continuity. Even modest material support, when delivered consistently, helps ensure that students can participate fully in college life.
+          </p>
+        </div>
+
+        <div class="placeholder-panel">
+          <span class="badge">Further Detail Needed</span>
+          <ul class="placeholder-list">
+            <li>[To be confirmed: exact items distributed]</li>
+            <li>[To be confirmed: how many students benefited]</li>
+            <li>[To be confirmed: whether distribution was annual or event-specific]</li>
+            <li>[To be confirmed: whether scholarships / fee waivers should also be mentioned here]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-media">
+        <div class="image-grid">
+          <figure class="image-card span-6">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-student-support-01.jpg" alt="Distribution of educational materials to a student">
+            <figcaption>Direct distribution of support materials to students within the college.</figcaption>
+          </figure>
+          <figure class="image-card span-6">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-student-support-02.jpg" alt="Students seated with newly distributed support materials">
+            <figcaption>Students receiving and reviewing support items in the classroom.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Digital Learning And Skill Development -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Digital Learning And Skill Development</p>
+          <h2 class="section-title">Computer access widens readiness beyond the classroom</h2>
+        </div>
+        <p class="section-note">
+          The images show students using desktop systems in a compact lab setting, which supports a measured but meaningful digital-learning narrative.
+        </p>
+      </div>
+
+      <div class="pillars">
+        <div class="mini-card">
+          <strong>Digital Familiarity</strong>
+          <span>Computer access helps bridge the gap between rural learning environments and modern expectations.</span>
+        </div>
+        <div class="mini-card">
+          <strong>Skill Formation</strong>
+          <span>The space can be described as supporting digital learning and future skill readiness without overstating certified programs.</span>
+        </div>
+        <div class="mini-card">
+          <strong>Future Expansion</strong>
+          <span>This block can later absorb confirmed information about courses, faculty guidance, and equipment upgrades.</span>
+        </div>
+      </div>
+
+      <div class="section-media">
+        <div class="image-grid">
+          <figure class="image-card span-6">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-computer-lab.jpg" alt="Students using computers in the college lab">
+            <figcaption>Students actively working in the computer lab, suggesting a practical digital learning environment.</figcaption>
+          </figure>
+          <figure class="image-card span-6">
+            <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-computer-lab-wide.jpg" alt="Wide view of the college computer lab">
+            <figcaption>A wider lab view suitable for describing digital access and skill-building infrastructure.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="source-box">
+        Suggested placeholder to retain until confirmed:
+        <span class="placeholder-code">[To be confirmed: computer training modules / digital literacy activities / vocational skill details]</span>
+      </div>
+    </section>
+
+    <!-- SECTION: Campus And Community Context -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Campus And Community</p>
+          <h2 class="section-title">An institution shaped by place, people, and collective care</h2>
+        </div>
+        <p class="section-note">
+          This block connects the college to Melkote's spiritual geography while keeping the focus on educational service and stewardship.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="rich-text">
+          <p>
+            The college's setting is part of its identity. In Melkote, educational service exists within a sacred and culturally resonant landscape. That atmosphere can deepen the sense that support to the college is not merely institutional maintenance, but a contribution to a wider ecosystem of service.
+          </p>
+          <p>
+            The images of meetings, addresses, and event materials suggest that the college also functions as a place of collective responsibility. Faculty, guests, well-wishers, and community members appear to share in the moral work of sustaining students and keeping the institution active.
+          </p>
+        </div>
+
+        <div class="highlight-box">
+          <span class="badge">Context Markers</span>
+          <ul class="placeholder-list">
+            <li>Melkote / Melukote, Mandya District, Karnataka</li>
+            <li>[To be confirmed: exact catchment villages served]</li>
+            <li>[To be confirmed: approximate number of first-generation learners]</li>
+            <li>[To be confirmed: milestones in campus development]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="image-card">
+          <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-meeting-01.jpg" alt="Institutional meeting with staff and guests">
+          <figcaption>Meeting setting within the college environment.</figcaption>
+        </figure>
+        <figure class="image-card">
+          <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-meeting-02.jpg" alt="Faculty or guests seated during an institutional gathering">
+          <figcaption>Faculty and guests in a college discussion space.</figcaption>
+        </figure>
+        <figure class="image-card">
+          <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-address-01.jpg" alt="Guest speaker addressing students and attendees">
+          <figcaption>An address to students and attendees, reinforcing the community dimension of the institution.</figcaption>
+        </figure>
+        <figure class="image-card">
+          <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-brochure.jpg" alt="Kannada brochure linked to the college and its community event">
+          <figcaption>Printed Kannada material that can be used later to enrich historical and local context.</figcaption>
+        </figure>
+        <figure class="image-card">
+          <img src="https://www.parakalamatham.org/wp-content/uploads/melkote-college-event-poster.jpg" alt="Kannada event poster associated with the college community">
+          <figcaption>A supplementary poster from the wider college context, helpful for future narrative expansion.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION: Contribution Appeal -->
+    <section class="section-card">
+      <div class="cta-band">
+        <p class="section-kicker" style="color: rgba(255, 230, 184, 0.86); margin-bottom: 10px;">Contribution Appeal</p>
+        <h2 class="section-title" style="color: #fff8ef; margin-bottom: 12px;">A soft invitation to continue this chain of support</h2>
+        <p>
+          The story of this college is not only about buildings or annual events. It is about keeping educational possibility alive for students who deserve continuity, encouragement, and practical support. Devotees, well-wishers, and friends of Parakala Matha may wish to help strengthen that effort in the years ahead.
+        </p>
+        <p>
+          Future updates to this page may include confirmed information on student needs, infrastructure priorities, sponsorship opportunities, and institution-approved contact points. For now, this page stands as an appeal for attentive patronage rather than a hard fundraising pitch.
+        </p>
+        <div class="cta-actions">
+          <div class="cta-chip">[To be confirmed: contribution contact person]</div>
+          <div class="cta-chip">[To be confirmed: approved donation path]</div>
+          <div class="cta-chip">[To be confirmed: annual support priorities]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Placeholder Fact Panel / Update Needed Notice -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Editorial Maintenance Panel</p>
+          <h2 class="section-title">Facts to confirm before this page is linked publicly</h2>
+        </div>
+        <p class="section-note">
+          This block is intentionally explicit so future edits are fast and low-risk.
+        </p>
+      </div>
+
+      <div class="mini-grid">
+        <div class="stat-card">
+          <strong>Institution Identity</strong>
+          <span>[To be confirmed: official English name as used by the principal and current records]</span>
+        </div>
+        <div class="stat-card">
+          <strong>History</strong>
+          <span>[To be confirmed: founding year, founder, and management timeline]</span>
+        </div>
+        <div class="stat-card">
+          <strong>Leadership</strong>
+          <span>[To be confirmed: principal, correspondent, trust-linked contacts, faculty leads]</span>
+        </div>
+        <div class="stat-card">
+          <strong>Academic Detail</strong>
+          <span>[To be confirmed: stream details, student strength, pass rates, notable alumni, special achievements]</span>
+        </div>
+        <div class="stat-card">
+          <strong>Support Detail</strong>
+          <span>[To be confirmed: quantity and frequency of support items, meal coverage, infrastructure needs]</span>
+        </div>
+        <div class="stat-card">
+          <strong>WordPress Setup</strong>
+          <span>Image links now point directly to the live WordPress uploads folder under <code>https://www.parakalamatham.org/wp-content/uploads/</code>.</span>
+        </div>
+      </div>
+    </section>
+  </main>
